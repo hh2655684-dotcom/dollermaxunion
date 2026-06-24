@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Dashboard Demo</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0}
+.header{background:#1a237e;color:#fff;padding:18px;text-align:center}
+.card{background:#fff;margin:15px;padding:15px;border-radius:10px}
+button{padding:10px 16px;border:none;border-radius:6px;cursor:pointer}
+.green{background:green;color:white}
+.red{background:red;color:white}
+.blue{background:#1a237e;color:white}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="header"><h2>VIP Dashboard Demo</h2></div>
+
+<div class="card">
+<h3>Balance: ₹<span id="bal">1000</span></h3>
+<p>Active VIP: <span id="active">None</span></p>
+<button class="green" onclick="showDeposit()">Deposit</button>
+<button class="red" onclick="showWithdraw()">Withdraw</button>
+</div>
+
+<div class="card">
+<h3>VIP Plans</h3>
+<button class="blue" onclick="joinVIP('VIP 1',500)">Join VIP 1</button>
+<button class="blue" onclick="joinVIP('VIP 2',2000)">Join VIP 2</button>
+</div>
+
+<div id="deposit" class="card hidden">
+<h3>Deposit</h3>
+<input id="depAmt" type="number" placeholder="Amount">
+<button class="green" onclick="depositMoney()">Submit</button>
+</div>
+
+<div id="withdraw" class="card hidden">
+<h3>Withdraw</h3>
+<input id="withAmt" type="number" placeholder="Amount">
+<button class="red" onclick="withdrawMoney()">Submit</button>
+</div>
+
+<script>
+let balance=1000;
+
+function showDeposit(){
+ document.getElementById('deposit').classList.remove('hidden');
+ document.getElementById('withdraw').classList.add('hidden');
+}
+function showWithdraw(){
+ document.getElementById('withdraw').classList.remove('hidden');
+ document.getElementById('deposit').classList.add('hidden');
+}
+function joinVIP(plan,amount){
+ localStorage.setItem('vip',plan);
+ localStorage.setItem('vipAmount',amount);
+ showDeposit();
+ alert('Deposit ₹'+amount+' to activate '+plan);
+}
+function depositMoney(){
+ let amt=Number(document.getElementById('depAmt').value);
+ let req=Number(localStorage.getItem('vipAmount')||0);
+ balance+=amt;
+ document.getElementById('bal').innerText=balance;
+ if(req && amt>=req){
+   document.getElementById('active').innerText=localStorage.getItem('vip');
+ }
+ alert('Deposit Success (Demo)');
+}
+function withdrawMoney(){
+ let amt=Number(document.getElementById('withAmt').value);
+ if(amt>0 && amt<=balance){
+   balance-=amt;
+   document.getElementById('bal').innerText=balance;
+   alert('Withdraw Success (Demo)');
+ } else alert('Insufficient Balance');
+}
+</script>
+</body>
+</html>
